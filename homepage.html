@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jai Maa Sharda Steel Industries, Mansa - manufacturer and supplier of quality cooler parts and components.">
+  <title>Jai Maa Sharda Steel Industries | Cooler Parts Manufacturer</title>
+  <style>
+    :root {
+      --navy: #092d5c;
+      --blue: #14559a;
+      --light-blue: #eaf3ff;
+      --ink: #142b49;
+      --muted: #5d6b7d;
+      --line: #dce5ef;
+      --white: #fff;
+      --shadow: 0 12px 32px rgba(13, 48, 89, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1180px, calc(100% - 44px)); margin: auto; }
+
+    /* Top contact strip */
+    .topbar { background: #eaf1f9; color: #203a5b; font-size: 12px; }
+    .topbar .container {
+      min-height: 36px; display: flex; align-items: center;
+      justify-content: space-between; gap: 18px;
+    }
+    .top-contact { display: flex; flex-wrap: wrap; gap: 22px; }
+    .top-contact span { white-space: nowrap; }
+
+    /* Main navigation */
+    .navbar { background: rgba(255,255,255,.97); position: sticky; top: 0; z-index: 20; box-shadow: 0 3px 18px rgba(10,40,75,.06); }
+    .nav-inner { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 255px; }
+    .brand-logo { width: 62px; height: 62px; object-fit: contain; border-radius: 8px; }
+    .brand-mark {
+      width: 54px; height: 54px; flex: 0 0 54px; border: 4px solid var(--blue);
+      border-radius: 50%; display: grid; place-items: center; color: var(--blue);
+      font-size: 15px; font-weight: 900; position: relative;
+    }
+    .brand-mark:before { content: ""; position: absolute; inset: -8px; border: 3px dashed var(--blue); border-radius: 50%; }
+    .brand-name { font-size: 18px; font-weight: 800; line-height: 1.15; color: var(--navy); }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 13px; font-weight: 700; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-links .active { background: var(--navy); color: #fff; padding: 9px 18px; border-radius: 25px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      padding: 12px 22px; border-radius: 28px; border: 1px solid var(--navy);
+      background: var(--navy); color: #fff; font-size: 13px; font-weight: 700;
+      transition: transform .2s, background .2s; cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--blue); }
+    .btn-outline { background: #fff; color: var(--navy); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--navy); font-size: 28px; cursor: pointer; }
+
+    /* Hero */
+    .hero {
+      overflow: hidden; position: relative; isolation: isolate;
+      background: linear-gradient(105deg, #f5f9ff 0%, #edf5ff 58%, #dcecff 100%);
+      background-image: url('./img/IMG-20261125-WA0007.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .hero:after {
+      content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%;
+      background: rgba(255,255,255,.42); right: -120px; top: -170px; z-index: -1;
+    }
+    .hero-grid { min-height: 440px; display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 24px; padding-top: 42px; padding-bottom: 48px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 3px; color: var(--navy); font-size: 12px; font-weight: 800; }
+    .eyebrow:after { content: ""; display: inline-block; width: 85px; height: 1px; background: #8ea8c7; margin: 0 0 4px 12px; }
+    h1 { margin: 12px 0 14px; font-size: clamp(42px, 5vw, 64px); line-height: 1.04; letter-spacing: -2px; color: #102b4d; }
+    h1 span { color: var(--blue); }
+    .hero-copy p { max-width: 490px; color: #33465d; font-size: 17px; margin: 0 0 25px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-art { min-height: 340px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .hero-art img { display: block; width: 100%; max-width: 560px; height: auto; object-fit: contain; border-radius: 18px; mix-blend-mode: multiply; }
+    .product-art { height: 112px; display: grid; place-items: center; margin-bottom: 7px;
+      border-radius: 10px; background: linear-gradient(145deg,#f4f8fd,#e5eef8); color: #315a85; overflow: hidden; }
+    .product-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .factory-art { min-height: 275px; border-radius: 17px; overflow: hidden; position: relative;
+      background: #e6eef7; display: flex; align-items: center; justify-content: center; }
+    .factory-art img { width: 100%; height: 275px; object-fit: cover; display: block; }
+    .factory-building { display: none; }
+
+    /* Trust strip */
+    .trust-wrap { margin-top: -28px; position: relative; z-index: 3; }
+    .trust-strip { display: grid; grid-template-columns: repeat(4,1fr); background: #fff; border: 1px solid #edf1f6; border-radius: 18px; box-shadow: var(--shadow); padding: 18px 12px; }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 4px 12px; border-right: 1px solid var(--line); }
+    .trust-item:last-child { border: 0; }
+    .trust-icon { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--light-blue); color: var(--blue); font-size: 22px; flex: 0 0 42px; }
+    .trust-item strong { display: block; font-size: 13px; }
+    .trust-item small { display: block; color: var(--muted); font-size: 11px; }
+
+    /* Products */
+    section { scroll-margin-top: 95px; }
+    .products-section { padding: 66px 0 58px; }
+    .section-heading { text-align: center; margin-bottom: 28px; }
+    .section-heading h2 { font-size: 30px; color: var(--navy); margin: 0; line-height: 1.25; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); }
+    .product-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 13px; }
+    .product-card {
+      min-height: 188px; border: 1px solid var(--line); border-radius: 13px; padding: 16px 10px 12px;
+      text-align: center; background: #fff; transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .product-card:hover { transform: translateY(-5px); border-color: #9db9dc; box-shadow: var(--shadow); }
+    .product-art {
+      height: 112px; display: grid; place-items: center; margin-bottom: 7px;
+      border-radius: 10px; background: linear-gradient(145deg,#f4f8fd,#e5eef8);
+      color: #315a85; font-size: 55px;
+    }
+    .product-card h3 { font-size: 13px; line-height: 1.3; margin: 0; color: #182d48; }
+
+    /* About */
+    .about-section { padding: 18px 0 64px; }
+    .about-grid { display: grid; grid-template-columns: 1.05fr 1fr .55fr; align-items: center; gap: 28px; }
+    .factory-art {
+      min-height: 275px; border-radius: 17px; overflow: hidden; position: relative;
+      background: linear-gradient(160deg,#d9e9f8,#9fb7d0); display: flex; align-items: end; justify-content: center;
+    }
+    .factory-building { width: 82%; height: 190px; background: linear-gradient(90deg,#dce3ea,#fff 45%,#c6d1dc); clip-path: polygon(0 25%,100% 0,100% 100%,0 100%); position: relative; box-shadow: 0 10px 30px #5a759255; }
+    .factory-building:before { content: "JMS  |  JAI MAA SHARDA STEEL INDUSTRIES"; position: absolute; top: 35px; left: 12%; right: 5%; color: #173d6b; font-weight: 900; font-size: clamp(9px,1vw,13px); transform: skewY(-7deg); }
+    .factory-building:after { content: ""; position: absolute; left: 8%; right: 8%; bottom: 0; height: 65px; background: repeating-linear-gradient(90deg,#7790a8 0 34px,#dbe5ee 35px 42px); border-top: 8px solid #a7b8c9; }
+    .about-copy .eyebrow { font-size: 11px; }
+    .about-copy h2 { margin: 8px 0 12px; font-size: 27px; line-height: 1.2; color: var(--navy); }
+    .about-copy p { color: #526176; font-size: 14px; }
+    .about-copy .btn { margin-top: 7px; }
+    .about-points { border-left: 1px solid var(--line); padding-left: 20px; display: grid; gap: 18px; }
+    .point { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; }
+    .point-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; color: var(--blue); background: var(--light-blue); font-size: 21px; }
+
+    /* Why us */
+    .why-section { background: #f0f6ff; padding: 42px 0 40px; }
+    .why-grid { display: grid; grid-template-columns: repeat(4,1fr); text-align: center; }
+    .why-item { padding: 12px 16px; border-right: 1px solid #cbd8e8; }
+    .why-item:last-child { border: 0; }
+    .why-item .icon { color: var(--blue); font-size: 32px; }
+    .why-item h3 { font-size: 14px; line-height: 1.35; margin: 5px 0 0; font-weight: 600; }
+
+    /* CTA and footer */
+    .cta { margin: 0 auto; padding: 26px 0; }
+    .cta-panel {
+      border-radius: 16px; padding: 23px 30px; color: #fff; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px; background: linear-gradient(105deg,#082c58,#173f70 65%,#284f7c);
+      box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .cta-panel:after { content: "⚙"; position: absolute; right: 20%; top: -65px; font-size: 190px; color: rgba(255,255,255,.06); }
+    .cta-panel h2 { margin: 0 0 4px; font-size: 24px; }
+    .cta-panel p { margin: 0; color: #dce8f7; font-size: 14px; }
+    .cta-panel .btn { background: #fff; color: var(--navy); border-color: #fff; z-index: 1; white-space: nowrap; }
+    footer { background: #08264b; color: #fff; }
+    .footer-main { display: grid; grid-template-columns: 1.4fr 1.5fr 1fr; align-items: center; gap: 25px; padding: 28px 0; }
+    .footer-brand { display: flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 800; line-height: 1.2; }
+    .footer-brand .brand-mark { color: #fff; border-color: #fff; }
+    .footer-contact { display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: 12px; color: #e1ebf7; }
+    .social { text-align: right; font-size: 13px; }
+    .social a { display: inline-grid; place-items: center; margin-left: 8px; width: 27px; height: 27px; border-radius: 50%; background: #fff; color: var(--navy); font-weight: 800; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.2); padding: 14px 0; display: flex; justify-content: space-between; gap: 14px; color: #d4e0ef; font-size: 11px; }
+
+    @media (max-width: 980px) {
+      .nav-links { gap: 14px; }
+      .brand { min-width: auto; }
+      .nav-cta { display: none; }
+      .product-grid { grid-template-columns: repeat(3,1fr); }
+      .about-grid { grid-template-columns: 1fr 1fr; }
+      .about-points { grid-column: 1 / -1; grid-template-columns: repeat(4,1fr); border-left: 0; border-top: 1px solid var(--line); padding: 18px 0 0; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 30px, 560px); }
+      .topbar .container { justify-content: center; padding: 8px 0; }
+      .topbar .tagline { display: none; }
+      .nav-inner { min-height: 72px; }
+      .brand-logo { width: 48px; height: 48px; }
+      .brand-mark { width: 44px; height: 44px; flex-basis: 44px; font-size: 12px; }
+      .brand-name { font-size: 15px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px 22px;
+        background: #fff; box-shadow: 0 12px 18px #0a2a4c18; flex-direction: column; align-items: stretch; gap: 5px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 10px 12px; }
+      .nav-links .active { text-align: center; }
+      .hero-grid { grid-template-columns: 1fr; padding-top: 45px; gap: 0; }
+      .hero-copy { text-align: center; }
+      .hero-copy .eyebrow:after { display: none; }
+      .hero-copy p { margin-left: auto; margin-right: auto; font-size: 15px; }
+      .hero-actions { justify-content: center; }
+      .hero-art { min-height: 290px; }
+      .cooler-visual { height: 235px; width: 245px; }
+      .motor { width: 85px; height: 85px; font-size: 30px; }
+      .pump { width: 78px; height: 78px; font-size: 28px; }
+      .blade { width: 65px; height: 65px; font-size: 30px; }
+      .trust-strip { grid-template-columns: repeat(2,1fr); gap: 12px 0; }
+      .trust-item:nth-child(2) { border-right: 0; }
+      .trust-item { justify-content: flex-start; }
+      .products-section { padding: 48px 0; }
+      .product-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-points { grid-template-columns: repeat(2,1fr); }
+      .why-grid { grid-template-columns: repeat(2,1fr); }
+      .why-item:nth-child(2) { border-right: 0; }
+      .why-item:nth-child(-n+2) { border-bottom: 1px solid #cbd8e8; }
+      .cta-panel { align-items: flex-start; flex-direction: column; padding: 24px; }
+      .cta-panel h2 { font-size: 21px; }
+      .footer-main { grid-template-columns: 1fr; }
+      .social { text-align: left; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (max-width: 380px) {
+      .top-contact { gap: 8px; font-size: 10px; }
+      h1 { font-size: 39px; }
+      .trust-item { padding: 4px 5px; gap: 7px; }
+      .trust-icon { width: 34px; height: 34px; flex-basis: 34px; font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="top-contact">
+        <span>☎ &nbsp;+91 70094 23977</span>
+        <span>✉ &nbsp;info@jmssi.in</span>
+        <span>📍 &nbsp;Mansa, Punjab</span>
+      </div>
+      <span class="tagline">Building Quality. Powering Comfort.</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Jai Maa Sharda Steel Industries home">
+        <img class="brand-logo" src="./img/logo.jpg" alt="Jai Maa Sharda Steel Industries logo">
+        <span class="brand-name">Jai Maa Sharda<br>Steel Industries</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a class="active" href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#products">Our Products</a>
+        <a href="#quality">Quality</a>
+        <a href="#infrastructure">Infrastructure</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <a class="btn nav-cta" href="contact.html">Get in Touch <span>→</span></a>
+      
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Manufacturer &amp; Supplier of</div>
+          <h1>Cooler Parts<br>Built for Better <span>Cooling</span></h1>
+          <p>High-quality motors, pumps and more — crafted with precision at Jai Maa Sharda Steel Industries, Mansa.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#products">Explore Our Products <span>→</span></a>
+            <a class="btn btn-outline" href="contact.html">Contact Us</a>
+          </div>
+        </div>
+        <div class="hero-art">
+         <img src="a" alt="Air cooler with motor, pump and cooler components">
+        </div>
+      </div>
+    </section>s
+
+    <div class="container trust-wrap" id="quality">
+      <div class="trust-strip">
+        <div class="trust-item"><span class="trust-icon">♧</span><div><strong>Premium Quality</strong><small>Reliable &amp; Durable Products</small></div></div>
+        <div class="trust-item"><span class="trust-icon">⚙</span><div><strong>Precision Manufacturing</strong><small>High Performance Components</small></div></div>
+        <div class="trust-item"><span class="trust-icon">♧</span><div><strong>Customer Focus</strong><small>Your Trust, Our Priority</small></div></div>
+        <div class="trust-item"><span class="trust-icon">⌖</span><div><strong>Made in India</strong><small>From Mansa, Punjab</small></div></div>
+      </div>
+    </div>
+
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Our Products</h2>
+          <p>A Complete Range of Cooler Components</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card"><div class="product-art"><img src="./img/motor.jfif" alt="Cooler Remote Device"></div><h3>Cooler Remote Device</h3></article>
+          <article class="product-card"><div class="product-art"><img src="./img/ac stand.jfif" alt=""></div><h3>Ac Stand</h3></article>
+          <article class="product-card"><div class="product-art"><img src="./img/4-leaf-aluminium-cooler-fan-blade.jpg" alt="Cooler fan blade"></div><h3>Fan Blades</h3></article>
+          <article class="product-card"><div class="product-art"><img src="./img/white-polished-iron-cooler-stand-1000x1000.webp" alt="Folding stand"></div><h3>Folding Stand</h3></article>
+          <article class="product-card"><div class="product-art"><img src="./img/stainless-steel-adjustable-air-cooler-stand-1000x1000.webp" alt="Adjustable Stand"></div><h3>Adjustable Stand</h3></article>
+          <article class="product-card"><div class="product-art"><img src="./img/cooler-motor-fan-legs-438.jpg" alt="Cooler Motor Clamp"></div><h3>Cooler Motor Clamp</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="factory-art" id="infrastructure">
+          <img src="./img/istockphoto-824351914-1024x1024.jpg" alt="Jai Maa Sharda Steel Industries factory building">
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">About Us</div>
+          <h2>Jai Maa Sharda Steel Industries</h2>
+          <p>We are a trusted manufacturer of high-quality cooler parts, based in Mansa. With a commitment to excellence, innovation and customer satisfaction, we produce durable and efficient components that power cooling solutions.</p>
+          <a class="btn" href="contact.html">Know More About Us <span>→</span></a>
+        </div>
+        <div class="about-points">
+          <div class="point"><span class="point-icon">♙</span>Superior Quality</div>
+          <div class="point"><span class="point-icon">▦</span>Advanced Manufacturing</div>
+          <div class="point"><span class="point-icon">♧</span>Skilled Team</div>
+          <div class="point"><span class="point-icon">⇢</span>On-Time Delivery</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Why Choose Us?</h2>
+          <p>Because Quality and Trust Matter</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-item"><div class="icon">◇</div><h3>Consistent Quality<br>in Every Product</h3></div>
+          <div class="why-item"><div class="icon">⚙</div><h3>Modern Manufacturing<br>Facilities</h3></div>
+          <div class="why-item"><div class="icon">♧</div><h3>Competitive Pricing</h3></div>
+          <div class="why-item"><div class="icon">♧</div><h3>Long-Term Partnership</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta container" id="contact">
+      <div class="cta-panel">
+        <div>
+          <h2>Let's Build a Cooler Tomorrow Together</h2>
+          <p>Get in touch with us for inquiries, bulk orders or custom requirements.</p>
+        </div>
+        <a class="btn" href="contact.html">Contact Us <span>→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <a class="footer-brand" href="#home"><img class="brand-logo" src="./img/istockphoto-824351914-1024x1024.jpg" alt="JMS logo"><span>Jai Maa Sharda<br>Steel Industries</span></a>
+      <div class="footer-contact">
+        <span>📍 Mansa, Punjab</span>
+        <span>☎ +91 70094 23977</span>
+        <span>✉ info@jmssi.in</span>
+      </div>
+      <div class="social">Follow Us:
+        <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Jai Maa Sharda Steel Industries. All Rights Reserved.</span>
+      <span><a href="login.html">Admin Login</a> &nbsp; | &nbsp; <a href="#">Privacy Policy</a> &nbsp; | &nbsp; <a href="#">Terms &amp; Conditions</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | JMS</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--navy:#092d5c;--blue:#14559a;--ink:#142b49;--muted:#68788c;--line:#dce5ef}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#f5f8fd;line-height:1.55}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}
+.topbar{height:82px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;box-shadow:0 3px 18px #0a284b0c}.brand{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:800;line-height:1.15}.brand img{width:52px;height:52px;object-fit:contain}.topbar nav{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:700}.nav-btn,.primary-btn{display:inline-block;border:0;border-radius:28px;background:var(--navy);color:#fff;padding:12px 21px;font-weight:700;cursor:pointer}.nav-btn:hover,.primary-btn:hover{background:var(--blue)}
+.contact-layout{max-width:1150px;margin:65px auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.eyebrow{letter-spacing:2px;color:var(--blue);font-weight:800;font-size:11px;margin:0 0 10px}.intro h1{font-size:clamp(38px,5vw,58px);line-height:1.08;letter-spacing:-2px;color:#102b4d;margin:12px 0 18px}.intro h1 span{color:var(--blue)}.intro>p:not(.eyebrow){color:var(--muted);max-width:480px}.contact-details{display:grid;gap:13px;margin-top:30px}.contact-details p{border-left:3px solid #b8d2f0;padding-left:14px;margin:0}.contact-details b{display:block;font-size:11px;color:var(--muted);text-transform:uppercase}.contact-details a,.contact-details span{font-weight:600;font-size:14px}
+.form-card,.login-card{background:#fff;padding:32px;border:1px solid #e6edf5;border-radius:18px;box-shadow:0 18px 50px #0d30591a}.form-card h2,.login-card h1{margin:5px 0;color:var(--navy)}.muted{color:var(--muted);font-size:13px;margin:4px 0 20px}.form-card form,.login-card form{display:grid;gap:8px}.form-card label,.login-card label{font-size:13px;font-weight:700;margin-top:7px}.form-card input,.form-card textarea,.login-card input,.table-heading input{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px;background:#fbfdff;outline:none}.form-card input:focus,.form-card textarea:focus,.login-card input:focus{border-color:#6f9ed1;box-shadow:0 0 0 3px #14559a15}.form-card textarea{resize:vertical}.form-card .primary-btn,.login-card .primary-btn{width:100%;margin-top:12px}.status{font-size:13px;min-height:16px;color:#167548;margin:2px 0}.status.error{color:#b42318}footer{background:var(--navy);color:#e1ebf7;padding:20px 5vw;display:flex;justify-content:space-between;font-size:12px}
+.login-page{min-height:100vh;background:linear-gradient(135deg,#edf4fc,#fff)}.login-wrap{min-height:calc(100vh - 82px);display:grid;place-items:center;padding:30px}.login-card{width:min(420px,100%)}.logo-circle{width:58px;height:58px;border:3px solid var(--blue);border-radius:50%;display:grid;place-items:center;color:var(--blue);font-weight:900;margin-bottom:20px}.demo-login{margin-top:18px;background:#f0f5fb;padding:13px;border-radius:9px;font-size:12px;line-height:1.8;color:#53677e}
+.dashboard-page{background:#f4f7fb;min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#08264b;color:white;padding:24px 17px}.sidebar-brand{color:#fff;padding-bottom:30px}.sidebar-brand img{background:#fff;border-radius:7px}.menu-label{font-size:10px;letter-spacing:2px;color:#9db4d0;padding:0 12px}.side-link{display:block;width:100%;padding:12px 13px;border:0;border-radius:8px;background:none;color:#dce8f7;text-align:left;font-size:13px;cursor:pointer;margin:3px 0}.side-link:hover,.side-link.active{background:#174675;color:#fff}.logout-btn{font-family:inherit}.sidebar-foot{position:absolute;bottom:18px;font-size:12px;color:#a9bfd9;border-top:1px solid #ffffff25;padding:15px 12px;width:calc(100% - 34px)}
+.dashboard-main{margin-left:245px;padding:35px;max-width:1600px}.dashboard-header,.table-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}.dashboard-header h1{margin:2px 0;color:var(--navy);font-size:30px}.secondary-btn{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px;color:var(--navy);font-weight:700;cursor:pointer}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0}.stats article,.inquiries-card{background:#fff;border:1px solid #e6edf5;border-radius:13px;padding:20px;box-shadow:0 5px 18px #0d30590a}.stats span{display:block;color:var(--muted);font-size:12px}.stats strong{font-size:29px;color:var(--navy)}.table-heading{margin-bottom:15px}.table-heading h2{font-size:18px;margin:0;color:var(--navy)}.table-heading .muted{margin:2px 0}.table-heading input{max-width:300px}table{border-collapse:collapse;width:100%;min-width:850px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf1f6;vertical-align:top;font-size:12px}th{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#718096;background:#f8fafd}td strong{display:block;font-size:13px}td small{color:var(--muted)}.message-cell{max-width:240px;white-space:pre-wrap;overflow-wrap:anywhere}.pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#fff2d9;color:#946000;font-size:10px;font-weight:700}.pill.read{background:#e5f5ec;color:#167548}.action-btn{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--navy);font-size:11px;cursor:pointer;margin:2px}.action-btn.delete{color:#b42318}.warning{font-size:11px;color:#8b6500;background:#fff8e8;padding:10px;border-radius:8px;margin:15px 0 0}.empty{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:800px){.contact-layout{grid-template-columns:1fr;gap:30px;margin:35px auto}.intro{text-align:center}.intro>p:not(.eyebrow){margin-left:auto;margin-right:auto}.contact-details{text-align:left;max-width:420px;margin:25px auto}.sidebar{width:200px}.dashboard-main{margin-left:200px;padding:22px}}
+@media(max-width:600px){.topbar{height:auto;min-height:70px;padding:10px 15px}.brand img{width:42px;height:42px}.topbar nav{gap:8px;font-size:11px}.nav-btn{padding:9px 12px}.contact-layout{padding:0 14px}.form-card,.login-card{padding:22px 17px}footer{flex-direction:column;gap:8px}.login-wrap{min-height:calc(100vh - 70px);padding:15px}.sidebar{position:static;width:auto;padding:12px}.sidebar-brand{padding-bottom:8px}.menu-label,.sidebar-foot{display:none}.side-link{display:inline-block;width:auto}.dashboard-main{margin:0;padding:18px 12px}.dashboard-header{align-items:flex-start}.dashboard-header h1{font-size:24px}.stats{grid-template-columns:1fr;gap:9px}.stats article{padding:12px 16px}.stats strong{font-size:23px}.inquiries-card{padding:13px}.table-heading{align-items:stretch;flex-direction:column}.table-heading input{max-width:none}.table-scroll{overflow-x:auto}}
+
+</style>
+</head>
+<body class="login-page">
+  <header class="topbar">
+    <a class="brand" href="contact.html">
+      <img src="assets/company-logo.jpg" alt="JMS Logo" onerror="this.style.display='none'">
+      <span>Jai Maa Sharda<br>Steel Industries</span>
+    </a>
+    <a href="contact.html">← Back to Website</a>
+  </header>
+
+  <main class="login-wrap">
+    <section class="login-card">
+      <div class="logo-circle">JMS</div>
+      <p class="eyebrow">SECURE AREA</p>
+      <h1>Admin Login</h1>
+      <p class="muted">Sign in to view customer inquiries.</p>
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required autocomplete="username" placeholder="Enter username">
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
+
+        <button class="primary-btn" type="submit">Login to Admin Panel</button>
+        <p id="loginStatus" class="status error" aria-live="polite"></p>
+      </form>
+      <div class="demo-login"><b>Demo Login</b><br>Username: <code>admin</code><br>Password: <code>JMS@123</code></div>
+    </section>
+  </main>
+  <script>
+// Demo-only front-end storage. For a live website, use a secure server/database.
+const STORAGE_KEY = "jms_contact_inquiries";
+const AUTH_KEY = "jms_admin_logged_in";
+
+function getInquiries() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch { return []; }
+}
+function saveInquiries(items) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  })[ch]);
+}
+
+// CONTACT FORM
+const contactForm = document.getElementById("contactForm");
+if (contactForm) {
+  contactForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const data = new FormData(contactForm);
+    const inquiry = {
+      id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+      name: String(data.get("name") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      phone: String(data.get("phone") || "").trim(),
+      message: String(data.get("message") || "").trim(),
+      createdAt: new Date().toISOString(),
+      status: "New"
+    };
+    const status = document.getElementById("formStatus");
+    if (!inquiry.name || !inquiry.email || !inquiry.phone || !inquiry.message) {
+      status.textContent = "Please fill in all fields.";
+      status.classList.add("error");
+      return;
+    }
+    const inquiries = getInquiries();
+    inquiries.unshift(inquiry);
+    saveInquiries(inquiries);
+    contactForm.reset();
+    status.classList.remove("error");
+    status.textContent = "Thank you! Your inquiry has been submitted.";
+  });
+}
+
+// ADMIN LOGIN - demo credentials only; do not use as production security.
+const loginForm = document.getElementById("loginForm");
+if (loginForm) {
+  loginForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const status = document.getElementById("loginStatus");
+    if (username === "admin" && password === "JMS@123") {
+      sessionStorage.setItem(AUTH_KEY, "true");
+      window.location.href = "admin.html";
+    } else {
+      status.textContent = "Incorrect username or password.";
+    }
+  });
+}
+
+// ADMIN DASHBOARD
+const tableBody = document.getElementById("inquiriesTable");
+function renderInquiries() {
+  if (!tableBody) return;
+  const all = getInquiries();
+  const query = (document.getElementById("searchInquiries")?.value || "").toLowerCase();
+  const filtered = all.filter(item =>
+    [item.name, item.email, item.phone, item.message]
+      .some(value => String(value || "").toLowerCase().includes(query))
+  );
+  document.getElementById("totalCount").textContent = all.length;
+  document.getElementById("newCount").textContent = all.filter(x => x.status !== "Read").length;
+  document.getElementById("readCount").textContent = all.filter(x => x.status === "Read").length;
+
+  if (!filtered.length) {
+    tableBody.innerHTML = `<tr><td colspan="6" class="empty">${all.length ? "No matching inquiries." : "No inquiries received yet."}</td></tr>`;
+    return;
+  }
+  tableBody.innerHTML = filtered.map(item => {
+    const date = new Date(item.createdAt);
+    const dateText = Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
+    return `<tr>
+      <td><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.email)}</small></td>
+      <td><a href="tel:${escapeHTML(item.phone)}">${escapeHTML(item.phone)}</a></td>
+      <td class="message-cell">${escapeHTML(item.message)}</td>
+      <td>${escapeHTML(dateText)}</td>
+      <td><span class="pill ${item.status === "Read" ? "read" : ""}">${item.status === "Read" ? "Read" : "New"}</span></td>
+      <td>
+        <button class="action-btn" data-action="toggle" data-id="${escapeHTML(item.id)}">${item.status === "Read" ? "Unread" : "Mark read"}</button>
+        <button class="action-btn delete" data-action="delete" data-id="${escapeHTML(item.id)}">Delete</button>
+      </td>
+    </tr>`;
+  }).join("");
+
+  tableBody.querySelectorAll("button[data-action]").forEach(button => {
+    button.addEventListener("click", () => {
+      const items = getInquiries();
+      const item = items.find(x => x.id === button.dataset.id);
+      if (!item) return;
+      if (button.dataset.action === "delete") {
+        if (!confirm("Delete this inquiry?")) return;
+        saveInquiries(items.filter(x => x.id !== item.id));
+      } else {
+        item.status = item.status === "Read" ? "New" : "Read";
+        saveInquiries(items);
+      }
+      renderInquiries();
+    });
+  });
+}
+
+if (tableBody) {
+  if (sessionStorage.getItem(AUTH_KEY) !== "true") {
+    window.location.replace("login.html");
+  } else {
+    renderInquiries();
+    document.getElementById("refreshButton").addEventListener("click", renderInquiries);
+    document.getElementById("searchInquiries").addEventListener("input", renderInquiries);
+  }
+}
+const logoutButton = document.getElementById("logoutButton");
+if (logoutButton) {
+  logoutButton.addEventListener("click", () => {
+    sessionStorage.removeItem(AUTH_KEY);
+    window.location.href = "login.html";
+  });
+}
+
+</script>
+</body>
+</html>
